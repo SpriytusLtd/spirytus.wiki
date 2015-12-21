@@ -26,6 +26,8 @@ end
 ```
 before_actionにauthenticate_user!を指定しておくと、そのコントローラに属するアクションメソッドにアクセスがあると、そのメソッドを実行する前に、認証が完了しているか検査してくれる。もし認証されていればそのままメソッドが実行され、認証されていなければアクセス前のページに自動で飛ばされる。
 
+店のアカウントでログインしておく必要がある場合は、before_action :authenticate_store!
+
 ## 引用場所
 * [plataformatec/devise](https://github.com/plataformatec/devise)
 * [ログインしてないときにアクセスした画面に戻りたい、GET以外でも。](http://qiita.com/ppworks/items/f68f68a343fc88a76ad4)
