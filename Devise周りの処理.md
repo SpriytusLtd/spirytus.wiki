@@ -55,6 +55,9 @@ end
 ログイン中のユーザを取得できる
 ```ruby
 class Users::ConfigurationsController < ApplicationController
+  def index
+    @user_data = current_user
+  end
 end
 ```
 
