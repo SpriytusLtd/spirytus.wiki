@@ -1,3 +1,30 @@
 ## Deviseのヘルパー関数
+### authenticate_user（authenticate_store）
+コントローラで、ログインが必要な場合はauthenticate_userを使う。
+例：ユーザの設定ページ
+```ruby:configuration_controller.rb
+class Users::ConfigurationsController < ApplicationController
+  before_action :authenticate_user!
+
+  def index
+    ...
+  end
+
+  def create
+    ...
+  end
+
+  def new
+    ...
+  end
+
+  def destroy
+    ...
+  end
+end
+```
+before_actionにauthenticate_user!を指定しておくと、そのコントローラに属するアクションメソッドにアクセスがあると、そのメソッドを実行する前に、認証が完了しているか検査してくれる。もし認証されていればそのままメソッドが実行され、認証されていなければアクセス前のページに自動で飛ばされる。
+
 ## 引用場所
+* [plataformatec/devise](https://github.com/plataformatec/devise)
 * [ログインしてないときにアクセスした画面に戻りたい、GET以外でも。](http://qiita.com/ppworks/items/f68f68a343fc88a76ad4)
