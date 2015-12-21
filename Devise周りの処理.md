@@ -28,6 +28,36 @@ before_actionにauthenticate_user!を指定しておくと、そのコントロ�
 
 店のアカウントでログインしておく必要がある場合は、`before_action :authenticate_store!`とする。
 
+因みに、一部のアクションメソッドのみに適用する場合は、onlyを使う。newとcreateのみに適用するときの例。
+```ruby
+class Users::ConfigurationsController < ApplicationController
+  before_action :authenticate_user!, only: [:new, create]
+
+  def index
+    ...
+  end
+
+  def create
+    ...
+  end
+
+  def new
+    ...
+  end
+
+  def destroy
+    ...
+  end
+end
+```
+
+### current_user（current_store）
+ログイン中のユーザを取得できる
+```ruby
+class Users::ConfigurationsController < ApplicationController
+end
+```
+
 ## 引用場所
 * [plataformatec/devise](https://github.com/plataformatec/devise)
 * [ログインしてないときにアクセスした画面に戻りたい、GET以外でも。](http://qiita.com/ppworks/items/f68f68a343fc88a76ad4)
