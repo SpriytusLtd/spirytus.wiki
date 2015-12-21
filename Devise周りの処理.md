@@ -1,8 +1,9 @@
 ## Deviseのヘルパー関数
 ### authenticate_user（authenticate_store）
 コントローラで、ログインが必要な場合はauthenticate_userを使う。
+
 例：ユーザの設定ページ
-```ruby:configuration_controller.rb
+```ruby
 class Users::ConfigurationsController < ApplicationController
   before_action :authenticate_user!
 
