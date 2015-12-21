@@ -56,10 +56,11 @@ end
 ```ruby
 class Users::ConfigurationsController < ApplicationController
   def index
-    @user_data = current_user
+    @email = current_user.email
   end
 end
 ```
+@emailにログイン中のユーザメールが入る
 
 ## 引用場所
 * [plataformatec/devise](https://github.com/plataformatec/devise)
